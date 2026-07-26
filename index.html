@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<!--
+  CUSTOMIZE ME:
+  - Replace "Your Name" (hero + footer) with your actual name
+  - Replace "you@example.com" with your email
+  - Replace "yourusername" in the GitHub stats <img> src with your GitHub username
+  - Replace "#" social links with your real GitHub / LinkedIn URLs
+  - Drop real screenshots/ERDs into the "image slot" divs in each project card
+-->
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Your Name | Software Engineer</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<script>
+  tailwind.config = {
+    theme: {
+      extend: {
+        fontFamily: {
+          display: ['Space Grotesk', 'sans-serif'],
+          mono: ['JetBrains Mono', 'monospace'],
+        }
+      }
+    }
+  }
+</script>
+<style>
+  html { scroll-behavior: smooth; }
+  body { font-family: 'Space Grotesk', sans-serif; }
+  .font-mono { font-family: 'JetBrains Mono', monospace; }
+  ::selection { background: #2dd4bf; color: #0f172a; }
+  .glow-border { box-shadow: 0 0 0 1px rgba(45,212,191,0.15); }
+  .glow-border:hover { box-shadow: 0 0 0 1px rgba(45,212,191,0.5), 0 0 24px rgba(45,212,191,0.08); }
+  @keyframes blink { 50% { opacity: 0; } }
+  .cursor-blink { animation: blink 1s step-end infinite; }
+</style>
+</head>
+<body class="bg-slate-900 text-slate-300 antialiased">
+
+<!-- NAV -->
+<nav class="fixed top-0 w-full z-50 backdrop-blur-md bg-slate-900/70 border-b border-slate-800">
+  <div class="max-w-6xl mx-auto px-6 py-4 flex items-center justify-between">
+    <span class="font-mono text-teal-400 text-sm">~/portfolio</span>
+    <div class="hidden md:flex gap-8 text-sm text-slate-400">
+      <a href="#projects" class="hover:text-teal-400 transition-colors">Projects</a>
+      <a href="#skills" class="hover:text-teal-400 transition-colors">Skills</a>
+      <a href="#education" class="hover:text-teal-400 transition-colors">Education</a>
+      <a href="#contact" class="hover:text-teal-400 transition-colors">Contact</a>
+    </div>
+    <a href="#contact" class="text-sm px-4 py-2 rounded-md border border-teal-400/40 text-teal-400 hover:bg-teal-400 hover:text-slate-900 transition-colors">Say Hello</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="min-h-screen flex items-center pt-24 pb-16 px-6 relative overflow-hidden">
+  <div class="absolute inset-0 bg-[radial-gradient(circle_at_20%_20%,rgba(45,212,191,0.08),transparent_40%)]"></div>
+  <div class="max-w-6xl mx-auto grid md:grid-cols-2 gap-12 items-center relative z-10 w-full">
+
+    <div>
+      <p class="font-mono text-teal-400 text-sm mb-4">Hi, my name is</p>
+      <h1 class="text-5xl md:text-6xl font-bold text-slate-100 mb-3 font-display">Your Name</h1>
+      <h2 class="text-2xl md:text-3xl font-semibold text-slate-500 mb-6 font-display">I build reliable backend systems &amp; databases.</h2>
+      <p class="text-slate-400 mb-8 max-w-md leading-relaxed">
+        Software Engineering student at GCUF focused on backend logic, relational database
+        architecture, and C++ application development — turning messy real-world workflows
+        into normalized, well-structured systems.
+      </p>
+      <div class="flex flex-wrap gap-4">
+        <a href="#projects" class="px-6 py-3 rounded-md bg-teal-400 text-slate-900 font-semibold hover:bg-teal-300 transition-colors">View Projects</a>
+        <a href="#contact" class="px-6 py-3 rounded-md border border-slate-700 text-slate-200 hover:border-teal-400 hover:text-teal-400 transition-colors">Get In Touch</a>
+      </div>
+    </div>
+
+    <div class="rounded-lg overflow-hidden border border-slate-800 shadow-2xl shadow-black/40 glow-border transition-shadow">
+      <div class="bg-slate-800 px-4 py-3 flex items-center gap-2">
+        <span class="w-3 h-3 rounded-full bg-red-500/80"></span>
+        <span class="w-3 h-3 rounded-full bg-yellow-500/80"></span>
+        <span class="w-3 h-3 rounded-full bg-green-500/80"></span>
+        <span class="ml-3 text-xs text-slate-400 font-mono">employee.cpp</span>
+      </div>
+      <div class="bg-slate-950 p-6 font-mono text-sm leading-relaxed overflow-x-auto">
+<pre><span class="text-slate-500">// Role-based file I/O — Student/Payroll System</span>
+<span class="text-purple-400">class</span> <span class="text-teal-300">Employee</span> {
+<span class="text-purple-400">private</span>:
+    <span class="text-blue-400">int</span> employeeID;
+    <span class="text-blue-400">string</span> name;
+    <span class="text-blue-400">double</span> baseSalary;
+
+<span class="text-purple-400">public</span>:
+    <span class="text-blue-400">void</span> <span class="text-yellow-300">calculateNetPay</span>(<span class="text-blue-400">double</span> hoursLogged) {
+        <span class="text-blue-400">double</span> net = baseSalary
+            + (hoursLogged * <span class="text-orange-300">OVERTIME_RATE</span>);
+        <span class="text-teal-300">PaySlip</span>::<span class="text-yellow-300">generate</span>(employeeID, net);
+    }
+};
+
+<span class="text-blue-400">int</span> <span class="text-yellow-300">main</span>() {
+    <span class="text-teal-300">Employee</span> e = <span class="text-teal-300">Database</span>::<span class="text-yellow-300">fetch</span>(<span class="text-green-300">"EMP_204"</span>);
+    e.calculateNetPay(<span class="text-orange-300">176.5</span>);
+    <span class="text-blue-400">return</span> <span class="text-orange-300">0</span><span class="cursor-blink">_</span>
+}</pre>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects" class="py-24 px-6 border-t border-slate-800">
+  <div class="max-w-6xl mx-auto">
+    <p class="font-mono text-teal-400 text-sm mb-2">02. What I've built</p>
+    <h2 class="text-3xl md:text-4xl font-bold text-slate-100 mb-14 font-display">Featured Projects</h2>
+
+    <div class="grid md:grid-cols-3 gap-8">
+
+      <!-- Project 1 -->
+      <div class="rounded-lg border border-slate-800 bg-slate-800/30 overflow-hidden glow-border transition-shadow flex flex-col">
+        <div class="h-40 bg-slate-800 border-b border-slate-700 flex items-center justify-center">
+          <span class="font-mono text-xs text-slate-500">[ ERD / architecture diagram slot ]</span>
+        </div>
+        <div class="p-6 flex flex-col flex-1">
+          <h3 class="text-lg font-semibold text-slate-100 mb-2 font-display">AIHS Payroll &amp; Recruitment System</h3>
+          <p class="text-sm text-slate-400 mb-4 leading-relaxed flex-1">
+            A relational payroll platform built on the ANSI-SPARC three-level architecture.
+            Tracks candidates through onboarding, pulls biometric IN/OUT logs into the payroll
+            engine, and uses a PaySlip_Bridge junction table to apply many-to-many salary rules
+            (base pay, tax, medical allowance) without restructuring the schema.
+          </p>
+          <div class="flex flex-wrap gap-2 mb-4">
+            <span class="text-xs font-mono px-2 py-1 rounded bg-teal-400/10 text-teal-300">MS Access</span>
+            <span class="text-xs font-mono px-2 py-1 rounded bg-teal-400/10 text-teal-300">SQL</span>
+            <span class="text-xs font-mono px-2 py-1 rounded bg-teal-400/10 text-teal-300">ER Modeling</span>
+          </div>
+          <a href="#" class="text-sm text-teal-400 hover:text-teal-300 font-mono">View details →</a>
+        </div>
+      </div>
+
+      <!-- Project 2 -->
+      <div class="rounded-lg border border-slate-800 bg-slate-800/30 overflow-hidden glow-border transition-shadow flex flex-col">
+        <div class="h-40 bg-slate-800 border-b border-slate-700 flex items-center justify-center">
+          <span class="font-mono text-xs text-slate-500">[ terminal output screenshot slot ]</span>
+        </div>
+        <div class="p-6 flex flex-col flex-1">
+          <h3 class="text-lg font-semibold text-slate-100 mb-2 font-display">Console Student Management System</h3>
+          <p class="text-sm text-slate-400 mb-4 leading-relaxed flex-1">
+            A C++ console application handling student records via file I/O, with role-based
+            access control separating admin and standard-user permissions. Focused on clean
+            OOP structure and persistent data handling without a database engine.
+          </p>
+          <div class="flex flex-wrap gap-2 mb-4">
+            <span class="text-xs font-mono px-2 py-1 rounded bg-teal-400/10 text-teal-300">C++</span>
+            <span class="text-xs font-mono px-2 py-1 rounded bg-teal-400/10 text-teal-300">File I/O</span>
+            <span class="text-xs font-mono px-2 py-1 rounded bg-teal-400/10 text-teal-300">OOP</span>
+          </div>
+          <a href="#" class="text-sm text-teal-400 hover:text-teal-300 font-mono">View details →</a>
+        </div>
+      </div>
+
+      <!-- Project 3 -->
+      <div class="rounded-lg border border-slate-800 bg-slate-800/30 overflow-hidden glow-border transition-shadow flex flex-col">
+        <div class="h-40 bg-slate-800 border-b border-slate-700 flex items-center justify-center">
+          <span class="font-mono text-xs text-slate-500">[ ERD / schema diagram slot ]</span>
+        </div>
+        <div class="p-6 flex flex-col flex-1">
+          <h3 class="text-lg font-semibold text-slate-100 mb-2 font-display">Banking System Database Schema</h3>
+          <p class="text-sm text-slate-400 mb-4 leading-relaxed flex-1">
+            A fully normalized relational schema for core banking operations — accounts,
+            transactions, and customer records — designed from an ER diagram and carried
+            through 3NF normalization to eliminate redundancy and preserve integrity.
+          </p>
+          <div class="flex flex-wrap gap-2 mb-4">
+            <span class="text-xs font-mono px-2 py-1 rounded bg-teal-400/10 text-teal-300">ERD</span>
+            <span class="text-xs font-mono px-2 py-1 rounded bg-teal-400/10 text-teal-300">Normalization</span>
+            <span class="text-xs font-mono px-2 py-1 rounded bg-teal-400/10 text-teal-300">SQL</span>
+          </div>
+          <a href="#" class="text-sm text-teal-400 hover:text-teal-300 font-mono">View details →</a>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills" class="py-24 px-6 border-t border-slate-800 bg-slate-950/40">
+  <div class="max-w-6xl mx-auto">
+    <p class="font-mono text-teal-400 text-sm mb-2">03. Toolbox</p>
+    <h2 class="text-3xl md:text-4xl font-bold text-slate-100 mb-14 font-display">Skills &amp; Stats</h2>
+
+    <div class="grid md:grid-cols-3 gap-8 mb-12">
+
+      <div class="rounded-lg border border-slate-800 p-6">
+        <h3 class="font-mono text-teal-400 text-sm mb-4">// Languages</h3>
+        <ul class="space-y-3 text-sm text-slate-300">
+          <li class="flex justify-between border-b border-slate-800 pb-2"><span>C / C++</span></li>
+          <li class="flex justify-between border-b border-slate-800 pb-2"><span>SQL</span></li>
+          <li class="flex justify-between border-b border-slate-800 pb-2"><span>HTML5 / CSS3</span></li>
+          <li class="flex justify-between pb-2"><span>JavaScript</span></li>
+        </ul>
+      </div>
+
+      <div class="rounded-lg border border-slate-800 p-6">
+        <h3 class="font-mono text-teal-400 text-sm mb-4">// Databases</h3>
+        <ul class="space-y-3 text-sm text-slate-300">
+          <li class="flex justify-between border-b border-slate-800 pb-2"><span>Relational Schema Design</span></li>
+          <li class="flex justify-between border-b border-slate-800 pb-2"><span>Normalization</span></li>
+          <li class="flex justify-between border-b border-slate-800 pb-2"><span>MS Access</span></li>
+          <li class="flex justify-between pb-2"><span>MySQL</span></li>
+        </ul>
+      </div>
+
+      <div class="rounded-lg border border-slate-800 p-6">
+        <h3 class="font-mono text-teal-400 text-sm mb-4">// Concepts</h3>
+        <ul class="space-y-3 text-sm text-slate-300">
+          <li class="flex justify-between border-b border-slate-800 pb-2"><span>Data Structures &amp; Algorithms</span></li>
+          <li class="flex justify-between border-b border-slate-800 pb-2"><span>OOP</span></li>
+          <li class="flex justify-between border-b border-slate-800 pb-2"><span>ERD Diagrams</span></li>
+          <li class="flex justify-between pb-2"><span>System Requirements</span></li>
+        </ul>
+      </div>
+
+    </div>
+
+    <div class="rounded-lg border border-slate-800 p-6 flex flex-col items-center gap-4">
+      <h3 class="font-mono text-teal-400 text-sm self-start">// GitHub Activity</h3>
+      <img src="https://github-readme-stats.vercel.app/api?username=yourusername&show_icons=true&theme=dark&bg_color=0f172a&title_color=2dd4bf&icon_color=2dd4bf&text_color=cbd5e1&border_color=1e293b"
+           alt="GitHub stats" class="max-w-full rounded-md">
+    </div>
+
+  </div>
+</section>
+
+<!-- EDUCATION -->
+<section id="education" class="py-24 px-6 border-t border-slate-800">
+  <div class="max-w-6xl mx-auto">
+    <p class="font-mono text-teal-400 text-sm mb-2">04. Background</p>
+    <h2 class="text-3xl md:text-4xl font-bold text-slate-100 mb-14 font-display">Education</h2>
+
+    <div class="rounded-lg border border-slate-800 bg-slate-800/30 p-8 md:flex md:items-start md:justify-between gap-8">
+      <div>
+        <h3 class="text-xl font-semibold text-slate-100 font-display mb-1">BS Software Engineering</h3>
+        <p class="text-teal-400 font-mono text-sm mb-4">Government College University Faisalabad (GCUF)</p>
+        <p class="text-sm text-slate-400 mb-4 max-w-xl leading-relaxed">
+          Currently in 4th semester, with coursework centered on backend logic, database
+          architecture, and systems-level programming.
+        </p>
+        <div class="flex flex-wrap gap-2">
+          <span class="text-xs font-mono px-2 py-1 rounded bg-teal-400/10 text-teal-300">Data Structures &amp; Algorithms</span>
+          <span class="text-xs font-mono px-2 py-1 rounded bg-teal-400/10 text-teal-300">Database Systems</span>
+          <span class="text-xs font-mono px-2 py-1 rounded bg-teal-400/10 text-teal-300">Object-Oriented Programming</span>
+          <span class="text-xs font-mono px-2 py-1 rounded bg-teal-400/10 text-teal-300">System Analysis &amp; Design</span>
+        </div>
+      </div>
+      <div class="mt-6 md:mt-0 font-mono text-sm text-slate-500 whitespace-nowrap">
+        Semester 4 <span class="text-teal-400">/</span> In Progress
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT / FOOTER -->
+<footer id="contact" class="py-24 px-6 border-t border-slate-800 bg-slate-950/40">
+  <div class="max-w-3xl mx-auto text-center">
+    <p class="font-mono text-teal-400 text-sm mb-2">05. Get in touch</p>
+    <h2 class="text-3xl md:text-4xl font-bold text-slate-100 mb-4 font-display">Let's build something.</h2>
+    <p class="text-slate-400 mb-8 max-w-md mx-auto">
+      Open to internships, collaborations, and backend/database-focused project work.
+    </p>
+    <a href="mailto:you@example.com" class="inline-block px-8 py-4 rounded-md bg-teal-400 text-slate-900 font-semibold hover:bg-teal-300 transition-colors mb-10">
+      Say Hello — you@example.com
+    </a>
+    <div class="flex justify-center gap-6 text-sm text-slate-400">
+      <a href="#" class="hover:text-teal-400 transition-colors font-mono">GitHub</a>
+      <a href="#" class="hover:text-teal-400 transition-colors font-mono">LinkedIn</a>
+      <a href="#" class="hover:text-teal-400 transition-colors font-mono">Resume</a>
+    </div>
+    <p class="text-xs text-slate-600 mt-14 font-mono">© 2026 Your Name — Built with Tailwind CSS.</p>
+  </div>
+</footer>
+
+</body>
+</html>
